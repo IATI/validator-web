@@ -81,7 +81,11 @@
   });
   watchEffect(() => {
     if (documents && documents.value) {
-      selected.value = getDefaultSortingCriteria(documents.value);
+      // documents are refetched whenever the page regains focus, so keep the user's choice while it is still available
+      const isAvailable = sortOptions(documents.value).some((option) => option.label === selected.value);
+      if (!isAvailable) {
+        selected.value = getDefaultSortingCriteria(documents.value);
+      }
     }
   });
   watchEffect(() => {
